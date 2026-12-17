@@ -170,13 +170,10 @@ cd UAC-SNI-Spoofer-Android
 خیر. همیشه فقط یک موتور اجرا می‌شود و تعویض در حین اتصال، اول اتصال را قطع می‌کند.
 </details>
 
-## پشتیبانی و ارتباط
+## پروژه و سازنده
 
-| | |
-|---|---|
-| 📢 کانال | [@UacSniSpoofer](https://t.me/UacSniSpoofer) |
-| 👥 گروه | [@UacSniSpooferGroup](https://t.me/UacSniSpooferGroup) |
-| 🐛 گزارش مشکل | [GitHub Issues](https://github.com/Floxu1/UAC-SNI-Spoofer-Android/issues) |
+- **پروژه GitHub:** [Astra0701/pasarguard0701](https://github.com/Astra0701/pasarguard0701)
+- **سازنده و نگهدارنده:** [astra0701](https://github.com/Astra0701)
 
 ## سلب مسئولیت
 
