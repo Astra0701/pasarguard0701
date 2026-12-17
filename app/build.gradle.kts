@@ -187,7 +187,7 @@ android.applicationVariants.configureEach {
         if (gpsMockTest && buildType.name == "debug") {
             apkOutput.outputFileName = "UAC-${version}-gps-mock-test-${abi}.apk"
         } else if (buildType.name == "release") {
-            apkOutput.outputFileName = "UAC-${version}-${abi}.apk"
+            apkOutput.outputFileName = "Xyron-${version}-${abi}.apk"
         }
     }
 }
@@ -205,7 +205,7 @@ tasks.register("signReleaseWithRotation") {
         val newStore = newSigningFile.parentFile.resolve(rotated.getProperty("storeFile"))
         val version = checkNotNull(android.defaultConfig.versionName)
         val apks = apkDir.get().asFile.listFiles { file ->
-            file.isFile && file.name.startsWith("UAC-$version-") && file.extension.equals("apk", ignoreCase = true)
+            file.isFile && file.name.startsWith("Xyron-$version-") && file.extension.equals("apk", ignoreCase = true)
         }.orEmpty()
         check(apks.isNotEmpty()) { "No release APKs to rotate in ${apkDir.get().asFile}" }
         apks.forEach { apk ->
@@ -244,7 +244,7 @@ val syncReleaseReadmes = tasks.register("syncReleaseReadmes") {
     doLast {
         val version = checkNotNull(android.defaultConfig.versionName)
         val versionLabel = "[0-9]+(?:\\.[0-9]+)+(?:[-+][A-Za-z0-9.+-]+)?"
-        val apkName = Regex("UAC-$versionLabel-(arm64-v8a|armeabi-v7a|x86_64|x86|universal)\\.apk")
+        val apkName = Regex("Xyron-$versionLabel-(arm64-v8a|armeabi-v7a|x86_64|x86|universal)\\.apk")
         listOf(
             Triple("README.md", "تغییرات نسخه", "تغییرات-نسخه"),
             Triple("README.en.md", "What's new in", "whats-new-in"),
@@ -257,7 +257,7 @@ val syncReleaseReadmes = tasks.register("syncReleaseReadmes") {
             val updated = original
                 .replace(heading) { "## $title $version" }
                 .replace(contentsLink) { "- [$title $version](#$anchor-$versionAnchor)" }
-                .replace(apkName) { "UAC-$version-${it.groupValues[1]}.apk" }
+                .replace(apkName) { "Xyron-$version-${it.groupValues[1]}.apk" }
             if (updated != original) readme.writeText(updated)
         }
     }
@@ -268,28 +268,28 @@ tasks.matching { it.name == "assembleRelease" }.configureEach {
     doLast {
         val dir = layout.buildDirectory.dir("outputs/apk/release").get().asFile
         val version = checkNotNull(android.defaultConfig.versionName)
-        dir.resolve("UAC-$version-universal.apk").copyTo(dir.resolve("app-release.apk"), overwrite = true)
+        dir.resolve("Xyron-$version-universal.apk").copyTo(dir.resolve("app-release.apk"), overwrite = true)
         dir.resolve("WHICH-APK.txt").writeText(
             """
-            UAC SNI Spoofer $version
+            Xyron $version
             Ù‡Ù…Ù‡ Ø§ÛŒÙ† ÙØ§ÛŒÙ„â€ŒÙ‡Ø§ Ø­Ø¯Ø§Ù‚Ù„ Ø§Ù†Ø¯Ø±ÙˆÛŒØ¯ Û· (Android 7.0) Ù…ÛŒâ€ŒØ®ÙˆØ§Ù‡Ù†Ø¯.
             All of these APKs require Android 7.0 or newer.
 
-            UAC-$version-arm64-v8a.apk
+            Xyron-$version-arm64-v8a.apk
               Ú¯ÙˆØ´ÛŒâ€ŒÙ‡Ø§ÛŒ Û¶Û´ Ø¨ÛŒØªÛŒ â€” ØªÙ‚Ø±ÛŒØ¨Ø§Ù‹ Ù‡Ù…Ù‡ Ú¯ÙˆØ´ÛŒâ€ŒÙ‡Ø§ÛŒ Û²Û°Û±Û· Ø¨Ù‡ Ø¨Ø¹Ø¯. Ø³Ø¨Ú©â€ŒØªØ± Ø§Ø³Øª. Ù¾ÛŒØ´Ù†Ù‡Ø§Ø¯ Ø§ØµÙ„ÛŒ.
               64-bit phones (most devices from 2017 on). Smaller. Recommended.
 
-            UAC-$version-armeabi-v7a.apk
+            Xyron-$version-armeabi-v7a.apk
               Ú¯ÙˆØ´ÛŒâ€ŒÙ‡Ø§ÛŒ Û³Û² Ø¨ÛŒØªÛŒ Ù‚Ø¯ÛŒÙ…ÛŒ.
               32-bit phones only.
 
-            UAC-$version-universal.apk
+            Xyron-$version-universal.apk
               Ø±ÙˆÛŒ Ù‡Ù…Ù‡ Ù…Ø¹Ù…Ø§Ø±ÛŒâ€ŒÙ‡Ø§ Ù†ØµØ¨ Ù…ÛŒâ€ŒØ´ÙˆØ¯. Ø­Ø¬Ù… Ø¨ÛŒØ´ØªØ±.
               Works on every CPU. Largest file.
               app-release.apk Ù‡Ù…ÛŒÙ† ÙØ§ÛŒÙ„ Ø§Ø³Øª.
 
-            UAC-$version-x86_64.apk
-            UAC-$version-x86.apk
+            Xyron-$version-x86_64.apk
+            Xyron-$version-x86.apk
               Ø§Ù…ÙˆÙ„Ø§ØªÙˆØ± / Ø´Ø¨ÛŒÙ‡â€ŒØ³Ø§Ø². Ø¨Ø±Ø§ÛŒ Ú¯ÙˆØ´ÛŒ ÙˆØ§Ù‚Ø¹ÛŒ Ù†ÛŒØ³Øª.
               Emulators only, not real phones.
 
