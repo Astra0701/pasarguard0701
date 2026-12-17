@@ -122,10 +122,10 @@ internal fun SupportScreen(
                 item {
                     SupportLinkCard(
                         title = homeText("GitHub Project", "پروژه ${supportLtr("GitHub")}"),
-                        address = "Floxu1/UAC-SNI-Spoofer-Android",
+                        address = "Astra0701/pasarguard0701",
                         icon = Icons.Outlined.NewReleases,
                         accent = SupportPurple,
-                        onClick = { openExternalLink(context, AppUpdateManager.REPOSITORY_URL) },
+                        onClick = { openExternalLink(context, "https://github.com/Astra0701/pasarguard0701") },
                     )
                 }
                 item { Spacer(Modifier.height(8.dp).navigationBarsPadding()) }
@@ -158,12 +158,12 @@ private fun SupportIntroCard() {
         }
         Spacer(Modifier.size(13.dp))
         Column(Modifier.weight(1f)) {
-            Text(homeText("We're here to help", "اینجاییم تا کمکت کنیم"), color = UacColors.TextPrimary, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+            Text(homeText("Xyron", "Xyron"), color = UacColors.TextPrimary, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
             Spacer(Modifier.height(3.dp))
             Text(
                 homeText(
-                    "Follow releases, ask questions and join the UAC community.",
-                    "خبر نسخه‌های جدید رو دنبال کن، سؤال‌هات رو بپرس و با جامعه ${supportLtr("UAC")} در ارتباط باش.",
+                    "Xyron is developed and maintained by astra0701.",
+                    "Xyron توسط astra0701 توسعه داده و نگهداری می‌شود.",
                 ),
                 color = UacColors.TextSecondary,
                 fontSize = 11.5.sp,
