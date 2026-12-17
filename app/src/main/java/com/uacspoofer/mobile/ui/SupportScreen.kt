@@ -27,10 +27,8 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Download
-import androidx.compose.material.icons.outlined.Forum
 import androidx.compose.material.icons.outlined.NewReleases
 import androidx.compose.material.icons.outlined.OpenInNew
-import androidx.compose.material.icons.outlined.Send
 import androidx.compose.material.icons.outlined.SupportAgent
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -62,18 +60,14 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import com.uacspoofer.mobile.ui.theme.UacColors
 import com.uacspoofer.mobile.update.AppRelease
-import com.uacspoofer.mobile.update.AppUpdateManager
 import com.uacspoofer.mobile.update.UpdateUiState
 
 private val SupportPurple = Color(0xFF9A72FF)
-private val TelegramBlue = Color(0xFF37AEE2)
+private val SupportCardBrush = Brush.linearGradient(listOf(Color(0xFF0D1A2A), Color(0xFF111B35)))
 
 @Composable
 internal fun SupportScreen(
     onMenuClick: () -> Unit,
-    updateState: UpdateUiState,
-    onCheckForUpdate: () -> Unit,
-    onUpdate: (AppRelease) -> Unit,
 ) {
     val context = LocalContext.current
     val baseTextStyle = LocalTextStyle.current
@@ -84,48 +78,32 @@ internal fun SupportScreen(
             header = {
                 ToolPageHeader(
                     title = homeText("Support", "پشتیبانی"),
-                    subtitle = homeText("Community, updates and project links", "ارتباط با ما، به‌روزرسانی‌ها و لینک‌های پروژه"),
+                    subtitle = homeText("Project features and developer", "قابلیت‌های برنامه و سازنده"),
                     icon = Icons.Outlined.SupportAgent,
                     accent = SupportPurple,
                     onMenuClick = onMenuClick,
                 )
             },
         ) {
-                item { SupportIntroCard() }
-                item { SectionLabel("Telegram") }
-                item {
-                    SupportLinkCard(
-                        title = homeText("Telegram Channel", "کانال ${supportLtr("Telegram")}"),
-                        address = "t.me/UacSniSpoofer",
-                        icon = Icons.Outlined.Send,
-                        accent = TelegramBlue,
-                        onClick = { openExternalLink(context, TELEGRAM_CHANNEL_URL) },
-                    )
-                }
-                item {
-                    SupportLinkCard(
-                        title = homeText("Telegram Group", "گروه ${supportLtr("Telegram")}"),
-                        address = "t.me/UacSniSpooferGroup",
-                        icon = Icons.Outlined.Forum,
-                        accent = Color(0xFF6EC8FF),
-                        onClick = { openExternalLink(context, TELEGRAM_GROUP_URL) },
-                    )
-                }
-                item { SectionLabel(homeText("Application", "برنامه")) }
-                item {
-                    VersionAndUpdateCard(
-                        state = updateState,
-                        onCheckForUpdate = onCheckForUpdate,
-                        onUpdate = onUpdate,
-                    )
-                }
+                item { SectionLabel(homeText("Project", "پروژه")) }
                 item {
                     SupportLinkCard(
                         title = homeText("GitHub Project", "پروژه ${supportLtr("GitHub")}"),
-                        address = "Floxu1/UAC-SNI-Spoofer-Android",
+                        address = "Astra0701/pasarguard0701",
                         icon = Icons.Outlined.NewReleases,
                         accent = SupportPurple,
-                        onClick = { openExternalLink(context, AppUpdateManager.REPOSITORY_URL) },
+                        onClick = { openExternalLink(context, "https://github.com/Astra0701/pasarguard0701") },
+                    )
+                }
+                item { FeatureSummaryCard() }
+                item { SectionLabel(homeText("Developer", "سازنده")) }
+                item {
+                    SupportLinkCard(
+                        title = homeText("Developer", "سازنده"),
+                        address = "astra0701",
+                        icon = Icons.Outlined.SupportAgent,
+                        accent = SupportPurple,
+                        onClick = { openExternalLink(context, "https://github.com/Astra0701") },
                     )
                 }
                 item { Spacer(Modifier.height(8.dp).navigationBarsPadding()) }
@@ -134,41 +112,43 @@ internal fun SupportScreen(
 }
 
 @Composable
-private fun SupportIntroCard() {
-    val shape = RoundedCornerShape(23.dp)
-    Row(
+private fun FeatureSummaryCard() {
+    val shape = RoundedCornerShape(21.dp)
+    Column(
         modifier = Modifier
             .fillMaxWidth()
-            .background(
-                Brush.horizontalGradient(listOf(Color(0xFF241D50), Color(0xFF121C35))),
-                shape,
-            )
-            .border(1.dp, SupportPurple.copy(alpha = 0.34f), shape)
-            .padding(17.dp),
-        verticalAlignment = Alignment.CenterVertically,
+            .background(SupportCardBrush, shape)
+            .border(1.dp, SupportPurple.copy(alpha = 0.22f), shape)
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(11.dp),
     ) {
-        Box(
-            modifier = Modifier
-                .size(46.dp)
-                .background(SupportPurple.copy(alpha = 0.14f), CircleShape)
-                .border(1.dp, SupportPurple.copy(alpha = 0.28f), CircleShape),
-            contentAlignment = Alignment.Center,
-        ) {
-            Icon(Icons.Outlined.SupportAgent, null, tint = SupportPurple, modifier = Modifier.size(24.dp))
-        }
-        Spacer(Modifier.size(13.dp))
-        Column(Modifier.weight(1f)) {
-            Text(homeText("We're here to help", "اینجاییم تا کمکت کنیم"), color = UacColors.TextPrimary, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
-            Spacer(Modifier.height(3.dp))
-            Text(
-                homeText(
-                    "Follow releases, ask questions and join the UAC community.",
-                    "خبر نسخه‌های جدید رو دنبال کن، سؤال‌هات رو بپرس و با جامعه ${supportLtr("UAC")} در ارتباط باش.",
-                ),
-                color = UacColors.TextSecondary,
-                fontSize = 11.5.sp,
-                lineHeight = 16.sp,
-            )
+        Text(
+            homeText("What Xyron offers", "قابلیت‌های Xyron"),
+            color = UacColors.TextPrimary,
+            fontSize = 14.sp,
+            fontWeight = FontWeight.SemiBold,
+        )
+        val features = listOf(
+            homeText("Four connection engines: Xray, Tor (WebTunnel), UAC PoW and UAC Direct.", "چهار موتور اتصال: Xray، ‏Tor با پل WebTunnel، ‏UAC PoW و ‏UAC Direct."),
+            homeText("Automatic Xray setup, plus custom VLESS, VMess and Trojan configs via link, file, QR or clipboard.", "راه‌اندازی خودکار Xray و افزودن کانفیگ‌های VLESS، ‏VMess و ‏Trojan از لینک، فایل، QR یا کلیپ‌بورد."),
+            homeText("Automatic connection testing and fallback, with live route and connection details.", "تست خودکار مسیرها و جایگزینی در صورت قطعی، همراه با نمایش زنده جزئیات اتصال."),
+            homeText("Per-app split tunneling, VPN tunnel and local SOCKS proxy modes.", "تونل‌سازی انتخابی برای برنامه‌ها، حالت VPN و پروکسی محلی SOCKS."),
+            homeText("Smart DNS, direct access for local sites, TCP Fast Open and QUIC handling.", "DNS هوشمند، دسترسی مستقیم به سایت‌های داخلی، TCP Fast Open و مدیریت QUIC."),
+            homeText("Live ping, traffic, IP and country status, plus Android Quick Settings tile.", "نمایش زنده پینگ، ترافیک، IP و کشور، به‌همراه کاشی تنظیمات سریع اندروید."),
+            homeText("Persian and English interface with RTL/LTR support.", "رابط فارسی و انگلیسی با پشتیبانی کامل راست‌چین و چپ‌چین."),
+        )
+        features.forEach { feature ->
+            Row(verticalAlignment = Alignment.Top) {
+                Text("•", color = SupportPurple, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+                Spacer(Modifier.size(8.dp))
+                Text(
+                    feature,
+                    color = UacColors.TextSecondary,
+                    fontSize = 11.5.sp,
+                    lineHeight = 17.sp,
+                    modifier = Modifier.weight(1f),
+                )
+            }
         }
     }
 }
@@ -185,7 +165,7 @@ private fun SupportLinkCard(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .background(ToolCardBrush, shape)
+            .background(SupportCardBrush, shape)
             .border(1.dp, accent.copy(alpha = 0.22f), shape)
             .clickable(onClick = onClick)
             .padding(horizontal = 14.dp, vertical = 13.dp),
@@ -208,102 +188,6 @@ private fun SupportLinkCard(
                 tint = accent.copy(alpha = 0.82f),
                 modifier = Modifier.size(18.dp),
             )
-    }
-}
-
-@Composable
-private fun VersionAndUpdateCard(
-    state: UpdateUiState,
-    onCheckForUpdate: () -> Unit,
-    onUpdate: (AppRelease) -> Unit,
-) {
-    val availableRelease = when (state) {
-        is UpdateUiState.Available -> state.release
-        is UpdateUiState.Error -> state.release
-        else -> null
-    }
-    val status = when (state) {
-        UpdateUiState.Idle -> homeText(
-            "Automatic GitHub release checks are enabled",
-            "بررسی خودکار نسخه‌های جدید در ${supportLtr("GitHub")} فعاله",
-        )
-        UpdateUiState.Checking -> homeText(
-            "Checking GitHub Releases…",
-            "در حال بررسی ${supportLtr("GitHub Releases")}…",
-        )
-        UpdateUiState.UpToDate -> homeText("You are using the latest release", "از آخرین نسخه استفاده می‌کنی")
-        is UpdateUiState.Available -> homeText(
-            "Version ${state.release.version} is ready",
-            "نسخه ${supportLtr(state.release.version)} آماده‌ست",
-        )
-        is UpdateUiState.Downloading -> state.progress?.let {
-            homeText("Downloading update… $it%", "در حال دانلود به‌روزرسانی… ${supportLtr("$it%")}")
-        } ?: homeText("Downloading update…", "در حال دانلود به‌روزرسانی…")
-        is UpdateUiState.Ready -> localizedUpdateMessage(state.message)
-        is UpdateUiState.Error -> localizedUpdateMessage(state.message)
-    }
-    val statusColor = when (state) {
-        UpdateUiState.UpToDate -> UacColors.ConnectedGreen
-        is UpdateUiState.Available -> SupportPurple
-        is UpdateUiState.Error -> UacColors.ErrorRed
-        else -> UacColors.TextSecondary
-    }
-    val shape = RoundedCornerShape(21.dp)
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(ToolCardBrush, shape)
-            .border(1.dp, Color.White.copy(alpha = 0.08f), shape)
-            .padding(16.dp),
-    ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Box(
-                modifier = Modifier.size(43.dp).background(SupportPurple.copy(alpha = 0.13f), RoundedCornerShape(14.dp)),
-                contentAlignment = Alignment.Center,
-            ) {
-                Icon(Icons.Outlined.NewReleases, null, tint = SupportPurple, modifier = Modifier.size(23.dp))
-            }
-            Spacer(Modifier.size(12.dp))
-            Column(Modifier.weight(1f)) {
-                Text(homeText("Current version", "نسخه فعلی"), color = UacColors.TextSecondary, fontSize = 10.5.sp)
-                Text("v${BuildConfig.VERSION_NAME}", color = UacColors.TextPrimary, fontSize = 19.sp, fontWeight = FontWeight.SemiBold)
-            }
-            if (state == UpdateUiState.Checking) {
-                CircularProgressIndicator(modifier = Modifier.size(21.dp), color = SupportPurple, strokeWidth = 2.dp)
-            }
-        }
-        Spacer(Modifier.height(12.dp))
-        Text(
-            status,
-            modifier = Modifier.fillMaxWidth(),
-            color = statusColor,
-            fontSize = 11.5.sp,
-            textAlign = if (LocalHomePersian.current) TextAlign.Right else TextAlign.Start,
-            style = LocalTextStyle.current.copy(
-                textDirection = if (LocalHomePersian.current) TextDirection.Rtl else TextDirection.Content,
-            ),
-        )
-        Spacer(Modifier.height(12.dp))
-        Button(
-            onClick = { if (availableRelease != null) onUpdate(availableRelease) else onCheckForUpdate() },
-            enabled = state !is UpdateUiState.Downloading && state != UpdateUiState.Checking,
-            modifier = Modifier.fillMaxWidth().height(43.dp),
-            shape = RoundedCornerShape(13.dp),
-            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF6B49C7), contentColor = Color.White),
-        ) {
-            Icon(
-                if (availableRelease != null) Icons.Outlined.Download else Icons.Outlined.NewReleases,
-                null,
-                modifier = Modifier.size(18.dp),
-            )
-            Spacer(Modifier.size(7.dp))
-            Text(
-                if (availableRelease != null) homeText("Update now", "همین حالا به‌روزرسانی کن")
-                else homeText("Check for updates", "بررسی نسخه جدید"),
-                fontSize = 12.sp,
-                fontWeight = FontWeight.SemiBold,
-            )
-        }
     }
 }
 
@@ -495,5 +379,3 @@ internal fun openExternalLink(context: Context, url: String) {
     }
 }
 
-private const val TELEGRAM_CHANNEL_URL = "https://t.me/UacSniSpoofer"
-private const val TELEGRAM_GROUP_URL = "https://t.me/UacSniSpooferGroup"

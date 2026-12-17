@@ -1,19 +1,21 @@
 <div align="center">
 
-<img width="1672" height="941" alt="UAC SNI Spoofer" src="https://github.com/user-attachments/assets/f99d9c99-a01b-43f7-b3f1-f4077d45cf27" />
+<img width="1672" height="941" alt="Xyron" src="https://github.com/user-attachments/assets/f99d9c99-a01b-43f7-b3f1-f4077d45cf27" />
 
-# UAC SNI Spoofer — اندروید
+# Xyron — اندروید
 
-**سه موتور اتصال در یک برنامه‌ی دوزبانه: Xray با کانفیگ خودکار یک‌لمسی، Tor با پل‌های WebTunnel و UAC PoW (سایفون روی وارپ)**
+**نسخهٔ تغییر‌یافته و نگهداری‌شده توسط [astra0701](https://github.com/Astra0701) · پروژهٔ پایه: UAC SNI Spoofer**
 
-[![Release](https://img.shields.io/github/v/release/Floxu1/UAC-SNI-Spoofer-Android?display_name=tag&sort=semver&label=version&style=flat-square&color=7c3aed)](https://github.com/Floxu1/UAC-SNI-Spoofer-Android/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/Floxu1/UAC-SNI-Spoofer-Android/total?style=flat-square)](https://github.com/Floxu1/UAC-SNI-Spoofer-Android/releases)
+**چهار موتور اتصال در Xyron: Xray، ‏Tor/WebTunnel، ‏UAC PoW و UAC Direct؛ همراه با کانفیگ خودکار، مسیریابی هوشمند و رابط فارسی/انگلیسی.**
+
+[![Release](https://img.shields.io/github/v/release/Floxu1/UAC-SNI-Spoofer-Android?display_name=tag&sort=semver&label=version&style=flat-square&color=7c3aed)](https://github.com/Astra0701/pasarguard0701/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/Floxu1/UAC-SNI-Spoofer-Android/total?style=flat-square)](https://github.com/Astra0701/pasarguard0701/releases)
 ![Android](https://img.shields.io/badge/Android-7.0%2B-green?style=flat-square&logo=android&logoColor=white)
 ![targetSdk](https://img.shields.io/badge/targetSdk-35-blue?style=flat-square)
 ![Kotlin](https://img.shields.io/badge/Kotlin-Compose-purple?style=flat-square&logo=kotlin)
-[![Stars](https://img.shields.io/github/stars/Floxu1/UAC-SNI-Spoofer-Android?style=flat-square)](https://github.com/Floxu1/UAC-SNI-Spoofer-Android/stargazers)
+[![Stars](https://img.shields.io/github/stars/Floxu1/UAC-SNI-Spoofer-Android?style=flat-square)](https://github.com/Astra0701/pasarguard0701/stargazers)
 
-**فارسی** · [English](./README.en.md) · [تلگرام](https://t.me/UacSniSpoofer) · [نسخه ویندوز](https://github.com/Floxu1/UAC-SNI-Spoofer-Windows)
+**فارسی** · [English](./README.en.md)
 
 </div>
 
@@ -24,7 +26,7 @@
 ## فهرست
 
 - [معرفی](#معرفی)
-- [تغییرات نسخه 2.1.4](#تغییرات-نسخه-214)
+- [تغییرات نسخه 1.0](#تغییرات-نسخه-214)
 - [موتور ۱ — Xray](#موتور-۱--xray)
 - [موتور ۲ — Tor](#موتور-۲--tor)
 - [موتور ۳ — UAC PoW](#موتور-۳--uac-pow)
@@ -50,9 +52,9 @@
 
 رابط کاربری کاملاً فارسی و انگلیسی (راست‌به‌چپ و چپ‌به‌راست) است و با <code>Jetpack Compose</code> و <code>Material 3</code> ساخته شده.
 
-## تغییرات نسخه 2.1.4
+## تغییرات نسخه 1.0
 
-یادداشت‌ها و تغییرات کامل را در [صفحهٔ آخرین رلیز](https://github.com/Floxu1/UAC-SNI-Spoofer-Android/releases/latest) بخوانید.
+یادداشت‌ها و تغییرات کامل را در [صفحهٔ آخرین رلیز](https://github.com/Astra0701/pasarguard0701/releases/latest) بخوانید.
 
 <details>
 <summary>خلاصهٔ تغییرات قدیمی 2.0.8</summary>
@@ -109,15 +111,15 @@
 
 ## کدام APK را دانلود کنم؟
 
-از صفحه‌ی **[Releases](https://github.com/Floxu1/UAC-SNI-Spoofer-Android/releases/latest)** دانلود کنید:
+از صفحه‌ی **[Releases](https://github.com/Astra0701/pasarguard0701/releases/latest)** دانلود کنید:
 
 | فایل | مناسب برای |
 |---|---|
-| <code>UAC-2.1.4-arm64-v8a.apk</code> | **تقریباً همه‌ی گوشی‌ها** (پیشنهادی) |
-| <code>UAC-2.1.4-armeabi-v7a.apk</code> | گوشی‌های قدیمی ۳۲ بیتی |
-| <code>UAC-2.1.4-x86_64.apk</code> | شبیه‌سازهای کامپیوتر (مثل LDPlayer) |
-| <code>UAC-2.1.4-x86.apk</code> | شبیه‌سازهای قدیمی ۳۲ بیتی |
-| <code>UAC-2.1.4-universal.apk</code> | همه‌ی دستگاه‌ها (حجم بیشتر) |
+| <code>Xyron-1.0-arm64-v8a.apk</code> | **تقریباً همه‌ی گوشی‌ها** (پیشنهادی) |
+| <code>Xyron-1.0-armeabi-v7a.apk</code> | گوشی‌های قدیمی ۳۲ بیتی |
+| <code>Xyron-1.0-x86_64.apk</code> | شبیه‌سازهای کامپیوتر (مثل LDPlayer) |
+| <code>Xyron-1.0-x86.apk</code> | شبیه‌سازهای قدیمی ۳۲ بیتی |
+| <code>Xyron-1.0-universal.apk</code> | همه‌ی دستگاه‌ها (حجم بیشتر) |
 
 ## شروع سریع
 
@@ -168,13 +170,10 @@ cd UAC-SNI-Spoofer-Android
 خیر. همیشه فقط یک موتور اجرا می‌شود و تعویض در حین اتصال، اول اتصال را قطع می‌کند.
 </details>
 
-## پشتیبانی و ارتباط
+## پروژه و سازنده
 
-| | |
-|---|---|
-| 📢 کانال | [@UacSniSpoofer](https://t.me/UacSniSpoofer) |
-| 👥 گروه | [@UacSniSpooferGroup](https://t.me/UacSniSpooferGroup) |
-| 🐛 گزارش مشکل | [GitHub Issues](https://github.com/Floxu1/UAC-SNI-Spoofer-Android/issues) |
+- **پروژه GitHub:** [Astra0701/pasarguard0701](https://github.com/Astra0701/pasarguard0701)
+- **سازنده و نگهدارنده:** [astra0701](https://github.com/Astra0701)
 
 ## سلب مسئولیت
 
@@ -197,7 +196,8 @@ cd UAC-SNI-Spoofer-Android
 این پروژه تحت مجوز **GNU AGPLv3** منتشر شده است.
 
 استفاده، تغییر و انتشار مجدد طبق شرایط AGPLv3 مجاز است. هنگام توزیع نسخه‌های تغییریافته، ارائه سورس متناظر و حفظ اطلاعیه‌های کپی‌رایت الزامی است.
-**توسعه‌دهنده اصلی:** [Floxu1](https://github.com/Floxu1)
+**سازنده و نگهدارنده نسخه Xyron:** [astra0701](https://github.com/Astra0701)  
+**توسعه‌دهنده اصلی پروژه پایه:** [Floxu1](https://github.com/Floxu1)
 
 **پروژه اصلی:** [UAC SNI Spoofer](https://github.com/Floxu1/UAC-SNI-Spoofer-Android)
 

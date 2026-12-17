@@ -54,7 +54,7 @@
                     android:layout_height="wrap_content"
                     android:fontFamily="sans-serif"
                     android:includeFontPadding="false"
-                    android:text="UAC"
+                    android:text="Xyron"
                     android:textColor="#FFFFFFFF"
                     android:textSize="18sp"
                     android:textStyle="bold" />
@@ -67,9 +67,9 @@
                     android:fontFamily="sans-serif"
                     android:includeFontPadding="false"
                     android:letterSpacing="0.32"
-                    android:text="VPN"
+                    android:text="by astra0701"
                     android:textColor="#FF8A99AD"
-                    android:textSize="9sp" />
+                    android:textSize="8sp" />
             </LinearLayout>
 
             <LinearLayout

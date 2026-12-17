@@ -255,8 +255,8 @@ private fun GeneralSettingsContent(
     val tileAlreadyAddedMessage = homeText("Tile is already in Quick Settings", "این دکمه از قبل در تنظیمات سریع هست")
     val tileNotAddedMessage = homeText("Tile was not added", "دکمه اضافه نشد")
     val tileManualMessage = homeText(
-        "Open Quick Settings edit mode and drag UAC SNI Spoofer into the panel",
-        "پنل تنظیمات سریع را باز کنید. در بخش ویرایش، دکمهٔ UAC SNI Spoofer را به پنل بکشید.",
+        "Open Quick Settings edit mode and drag Xyron into the panel",
+        "پنل تنظیمات سریع را باز کنید. در بخش ویرایش، دکمهٔ Xyron را به پنل بکشید.",
     )
     val tileErrorMessage = homeText("Could not request the tile", "درخواست افزودن دکمه انجام نشد")
     val diagnosticsOpen = remember { mutableStateOf(false) }

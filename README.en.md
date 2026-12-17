@@ -1,19 +1,21 @@
 <div align="center">
 
-<img width="1672" height="941" alt="UAC SNI Spoofer" src="https://github.com/user-attachments/assets/f99d9c99-a01b-43f7-b3f1-f4077d45cf27" />
+<img width="1672" height="941" alt="Xyron" src="https://github.com/user-attachments/assets/f99d9c99-a01b-43f7-b3f1-f4077d45cf27" />
 
-# UAC SNI Spoofer — Android
+# Xyron — Android
 
-**Three tunnel engines in one bilingual Android app: Xray with one-tap auto config, Tor with WebTunnel bridges, and UAC PoW (Psiphon over WARP).**
+**Modified fork maintained by [astra0701](https://github.com/Astra0701) · Original project: UAC SNI Spoofer**
 
-[![Release](https://img.shields.io/github/v/release/Floxu1/UAC-SNI-Spoofer-Android?display_name=tag&sort=semver&label=version&style=flat-square&color=7c3aed)](https://github.com/Floxu1/UAC-SNI-Spoofer-Android/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/Floxu1/UAC-SNI-Spoofer-Android/total?style=flat-square)](https://github.com/Floxu1/UAC-SNI-Spoofer-Android/releases)
+**Four connection engines in Xyron: Xray, Tor/WebTunnel, UAC PoW and UAC Direct — with automatic configuration, smart routing and a Persian/English interface.**
+
+[![Release](https://img.shields.io/github/v/release/Floxu1/UAC-SNI-Spoofer-Android?display_name=tag&sort=semver&label=version&style=flat-square&color=7c3aed)](https://github.com/Astra0701/pasarguard0701/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/Floxu1/UAC-SNI-Spoofer-Android/total?style=flat-square)](https://github.com/Astra0701/pasarguard0701/releases)
 ![Android](https://img.shields.io/badge/Android-7.0%2B-green?style=flat-square&logo=android&logoColor=white)
 ![targetSdk](https://img.shields.io/badge/targetSdk-35-blue?style=flat-square)
 ![Kotlin](https://img.shields.io/badge/Kotlin-Compose-purple?style=flat-square&logo=kotlin)
-[![Stars](https://img.shields.io/github/stars/Floxu1/UAC-SNI-Spoofer-Android?style=flat-square)](https://github.com/Floxu1/UAC-SNI-Spoofer-Android/stargazers)
+[![Stars](https://img.shields.io/github/stars/Floxu1/UAC-SNI-Spoofer-Android?style=flat-square)](https://github.com/Astra0701/pasarguard0701/stargazers)
 
-[فارسی](./README.md) · **English** · [Telegram](https://t.me/UacSniSpoofer) · [Windows version](https://github.com/Floxu1/UAC-SNI-Spoofer-Windows)
+[فارسی](./README.md) · **English**
 
 </div>
 
@@ -22,7 +24,7 @@
 ## Table of contents
 
 - [Overview](#overview)
-- [What's new in 2.1.4](#whats-new-in-214)
+- [What's new in 1.0](#whats-new-in-214)
 - [Engine 1 — Xray](#engine-1--xray)
 - [Engine 2 — Tor](#engine-2--tor)
 - [Engine 3 — UAC PoW](#engine-3--uac-pow)
@@ -48,9 +50,9 @@ UAC SNI Spoofer is an open-source Android client built on `VpnService` and nativ
 
 The UI is fully Persian / English (RTL / LTR), built with `Jetpack Compose` + `Material 3`.
 
-## What's new in 2.1.4
+## What's new in 1.0
 
-See the [latest release notes](https://github.com/Floxu1/UAC-SNI-Spoofer-Android/releases/latest) for the full list of changes.
+See the [latest release notes](https://github.com/Astra0701/pasarguard0701/releases/latest) for the full list of changes.
 
 <details>
 <summary>Highlights from the older 2.0.8 release</summary>
@@ -113,15 +115,15 @@ code retain their authors' rights and licenses; see [third-party notices](THIRD_
 
 ## Which APK should I download?
 
-Download from **[Releases](https://github.com/Floxu1/UAC-SNI-Spoofer-Android/releases/latest)**:
+Download from **[Releases](https://github.com/Astra0701/pasarguard0701/releases/latest)**:
 
 | File | Use it for |
 |---|---|
-| `UAC-2.1.4-arm64-v8a.apk` | **Almost every phone** (recommended) |
-| `UAC-2.1.4-armeabi-v7a.apk` | Old 32-bit phones |
-| `UAC-2.1.4-x86_64.apk` | Emulators on PC (e.g. LDPlayer) |
-| `UAC-2.1.4-x86.apk` | Old 32-bit emulators |
-| `UAC-2.1.4-universal.apk` | Any device (larger file) |
+| `Xyron-1.0-arm64-v8a.apk` | **Almost every phone** (recommended) |
+| `Xyron-1.0-armeabi-v7a.apk` | Old 32-bit phones |
+| `Xyron-1.0-x86_64.apk` | Emulators on PC (e.g. LDPlayer) |
+| `Xyron-1.0-x86.apk` | Old 32-bit emulators |
+| `Xyron-1.0-universal.apk` | Any device (larger file) |
 
 ## Quick start
 
@@ -168,13 +170,10 @@ That is the one-time reset for 2.0.8, so the new Xray engine starts clean. It wi
 No. Only one engine runs at a time; switching while connected disconnects first.
 </details>
 
-## Support & contact
+## Project & developer
 
-| | |
-|---|---|
-| 📢 Channel | [@UacSniSpoofer](https://t.me/UacSniSpoofer) |
-| 👥 Group | [@UacSniSpooferGroup](https://t.me/UacSniSpooferGroup) |
-| 🐛 Bugs | [GitHub Issues](https://github.com/Floxu1/UAC-SNI-Spoofer-Android/issues) |
+- **GitHub project:** [Astra0701/pasarguard0701](https://github.com/Astra0701/pasarguard0701)
+- **Developer and maintainer:** [astra0701](https://github.com/Astra0701)
 
 ## Disclaimer
 
@@ -196,7 +195,8 @@ Licensed under **GNU AGPLv3**.
 
 Use, modification, and redistribution are permitted under the license terms, including applicable source disclosure and copyright notice requirements.
 
-**Original Developer:** [Floxu1](https://github.com/Floxu1)
+**Xyron developer and maintainer:** [astra0701](https://github.com/Astra0701)  
+**Original upstream developer:** [Floxu1](https://github.com/Floxu1)
 
 **Original Project:** [UAC SNI Spoofer](https://github.com/Floxu1/UAC-SNI-Spoofer-Android)
 

@@ -394,10 +394,10 @@ private fun DrawerHeader(compact: Boolean, engineMode: EngineMode) {
         Spacer(Modifier.height(if (compact) 4.dp else 9.dp))
         Text(
             text = when {
-                engineMode.isTor -> "UAC TOR BRIDGE"
-                engineMode.isPow -> "UAC PoW"
-                engineMode.isDirect -> "UAC Direct"
-                else -> "UAC SNI Spoofer"
+                engineMode.isTor -> "Xyron TOR"
+                engineMode.isPow -> "Xyron PoW"
+                engineMode.isDirect -> "Xyron Direct"
+                else -> "Xyron"
             },
             color = DrawerText,
             fontSize = if (compact) 16.sp else 19.sp,
@@ -407,7 +407,7 @@ private fun DrawerHeader(compact: Boolean, engineMode: EngineMode) {
         )
         Spacer(Modifier.height(if (compact) 1.dp else 3.dp))
         Text(
-            text = homeText("Secure network tools", "ابزارهای امن شبکه"),
+            text = homeText("by astra0701", "سازنده: astra0701"),
             color = DrawerMuted,
             fontSize = if (compact) 10.sp else 12.sp,
             fontWeight = FontWeight.Normal,
