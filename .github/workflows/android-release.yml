@@ -1,0 +1,151 @@
+name: Xyron Android Release
+
+on:
+  push:
+    branches:
+      - main
+      - branding/xyron-astra0701
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: xyron-android-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build and verify Android Release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    outputs:
+      signed: ${{ steps.signing.outputs.has_key }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK components
+        run: |
+          sdkmanager "platforms;android-35" "build-tools;35.0.0" "ndk;26.3.11579264" "cmake;3.22.1"
+          yes | sdkmanager --licenses
+
+      - name: Install native build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential clang libclang-dev libssl-dev pkg-config cmake ninja-build python3
+          LIBCLANG="$(find -L /usr/lib -name 'libclang.so' -type f -print -quit)"
+          if [ -z "$LIBCLANG" ]; then
+            echo "libclang.so was not found" >&2
+            exit 1
+          fi
+          echo "LIBCLANG_PATH=$(dirname "$LIBCLANG")" >> "$GITHUB_ENV"
+
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android,armv7-linux-androideabi,x86_64-linux-android
+
+      - name: Install cargo-ndk
+        run: cargo install cargo-ndk --locked
+
+      - name: Configure release signing key
+        id: signing
+        env:
+          RELEASE_KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+          RELEASE_KEYSTORE_PASSWORD: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}
+          RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+          RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
+        run: |
+          if [ -n "$RELEASE_KEYSTORE_BASE64" ] && [ -n "$RELEASE_KEYSTORE_PASSWORD" ] && [ -n "$RELEASE_KEY_ALIAS" ] && [ -n "$RELEASE_KEY_PASSWORD" ]; then
+            printf '%s' "$RELEASE_KEYSTORE_BASE64" | base64 --decode > xyron-release.jks
+            {
+              printf 'storeFile=../xyron-release.jks\n'
+              printf 'storePassword=%s\n' "$RELEASE_KEYSTORE_PASSWORD"
+              printf 'keyAlias=%s\n' "$RELEASE_KEY_ALIAS"
+              printf 'keyPassword=%s\n' "$RELEASE_KEY_PASSWORD"
+            } > signing.properties
+            echo "has_key=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_key=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::No persistent release signing key is configured. The APK will be built for verification but will not be published."
+          fi
+
+      - name: Build optimized APKs
+        run: ./gradlew --no-daemon --no-parallel --max-workers=1 assembleRelease -x signReleaseWithRotation
+
+      - name: Verify APK packages
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          apks=(app/build/outputs/apk/release/*.apk)
+          test "${#apks[@]}" -gt 0
+          for apk in "${apks[@]}"; do
+            unzip -t "$apk" >/dev/null
+            "$ANDROID_HOME/build-tools/35.0.0/zipalign" -c -p 4 "$apk"
+            if [ "${{ steps.signing.outputs.has_key }}" = "true" ]; then
+              "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose "$apk"
+            fi
+            echo "Verified package: $apk"
+          done
+
+      - name: Upload build output for inspection
+        uses: actions/upload-artifact@v4
+        with:
+          name: Xyron-1.0-APK-build
+          path: |
+            app/build/outputs/apk/release/*.apk
+            README.md
+            README.en.md
+          if-no-files-found: error
+          retention-days: 14
+
+  publish:
+    name: Publish signed Xyron 1.0 release
+    needs: build
+    if: github.ref == 'refs/heads/main' && needs.build.outputs.signed == 'true'
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Download verified APKs
+        uses: actions/download-artifact@v4
+        with:
+          name: Xyron-1.0-APK-build
+          path: release-assets
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0
+          target_commitish: main
+          name: Xyron 1.0
+          draft: false
+          prerelease: false
+          fail_on_unmatched_files: true
+          files: |
+            release-assets/*.apk
+            release-assets/README.md
+            release-assets/README.en.md
+          body: |
+            # Xyron 1.0
+
+            First public Xyron release by **astra0701**.
+
+            - Xray, Tor/WebTunnel, UAC PoW and UAC Direct connection engines.
+            - VLESS, VMess and Trojan configuration support.
+            - Automatic route testing and failover.
+            - Split tunneling and local SOCKS proxy.
+            - Smart DNS, live ping, traffic, IP and country status.
+            - Persian and English interface.
+
+            The universal APK supports all included Android ABIs. The arm64 APK is recommended for most modern phones.
+
+            Source code and documentation are included with this release.
