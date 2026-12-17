@@ -1,6 +1,6 @@
 <div align="center">
 
-<img width="1672" height="941" alt="Xyron" src="https://github.com/user-attachments/assets/f99d9c99-a01b-43f7-b3f1-f4077d45cf27" />
+<img width="100%" alt="Xyron — Advanced Android VPN" src="xyron-banner.webp" />
 
 # Xyron — اندروید
 
