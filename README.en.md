@@ -1,6 +1,6 @@
 <div align="center">
 
-<img width="100%" alt="Xyron — Advanced Android VPN" src="xyron-banner.webp" />
+<img width="100%" alt="Xyron — Advanced Android VPN" src="https://raw.githubusercontent.com/Astra0701/xyron/main/xyron-banner.webp" />
 
 # Xyron — Android
 
