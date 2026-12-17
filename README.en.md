@@ -170,13 +170,10 @@ That is the one-time reset for 2.0.8, so the new Xray engine starts clean. It wi
 No. Only one engine runs at a time; switching while connected disconnects first.
 </details>
 
-## Support & contact
+## Project & developer
 
-| | |
-|---|---|
-| 📢 Channel | [@UacSniSpoofer](https://t.me/UacSniSpoofer) |
-| 👥 Group | [@UacSniSpooferGroup](https://t.me/UacSniSpooferGroup) |
-| 🐛 Bugs | [GitHub Issues](https://github.com/Floxu1/UAC-SNI-Spoofer-Android/issues) |
+- **GitHub project:** [Astra0701/pasarguard0701](https://github.com/Astra0701/pasarguard0701)
+- **Developer and maintainer:** [astra0701](https://github.com/Astra0701)
 
 ## Disclaimer
 
