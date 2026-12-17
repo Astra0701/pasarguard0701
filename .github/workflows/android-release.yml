@@ -42,12 +42,8 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y build-essential clang libclang-dev libssl-dev pkg-config cmake ninja-build python3
-          LIBCLANG="$(find -L /usr/lib -name 'libclang.so' -type f -print -quit)"
-          if [ -z "$LIBCLANG" ]; then
-            echo "libclang.so was not found" >&2
-            exit 1
-          fi
-          echo "LIBCLANG_PATH=$(dirname "$LIBCLANG")" >> "$GITHUB_ENV"
+          test -f /usr/lib/llvm-18/lib/libclang.so
+          echo "LIBCLANG_PATH=/usr/lib/llvm-18/lib" >> "$GITHUB_ENV"
 
       - name: Set up Rust
         uses: dtolnay/rust-toolchain@stable
