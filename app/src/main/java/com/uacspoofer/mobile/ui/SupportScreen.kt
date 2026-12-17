@@ -63,6 +63,7 @@ import com.uacspoofer.mobile.update.AppRelease
 import com.uacspoofer.mobile.update.UpdateUiState
 
 private val SupportPurple = Color(0xFF9A72FF)
+private val SupportCardBrush = Brush.linearGradient(listOf(Color(0xFF0D1A2A), Color(0xFF111B35)))
 
 @Composable
 internal fun SupportScreen(
@@ -116,7 +117,7 @@ private fun FeatureSummaryCard() {
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .background(ToolCardBrush, shape)
+            .background(SupportCardBrush, shape)
             .border(1.dp, SupportPurple.copy(alpha = 0.22f), shape)
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(11.dp),
@@ -164,7 +165,7 @@ private fun SupportLinkCard(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .background(ToolCardBrush, shape)
+            .background(SupportCardBrush, shape)
             .border(1.dp, accent.copy(alpha = 0.22f), shape)
             .clickable(onClick = onClick)
             .padding(horizontal = 14.dp, vertical = 13.dp),
