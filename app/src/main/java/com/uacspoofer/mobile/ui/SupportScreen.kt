@@ -89,10 +89,10 @@ internal fun SupportScreen(
                 item {
                     SupportLinkCard(
                         title = homeText("GitHub Project", "پروژه ${supportLtr("GitHub")}"),
-                        address = "Astra0701/pasarguard0701",
+                        address = "Astra0701/xyron",
                         icon = Icons.Outlined.NewReleases,
                         accent = SupportPurple,
-                        onClick = { openExternalLink(context, "https://github.com/Astra0701/pasarguard0701") },
+                        onClick = { openExternalLink(context, "https://github.com/Astra0701/xyron") },
                     )
                 }
                 item { FeatureSummaryCard() }
