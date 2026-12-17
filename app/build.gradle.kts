@@ -47,8 +47,8 @@ android {
         applicationId = "com.uacspoofer.mobile"
         minSdk = 24
         targetSdk = 35
-        versionCode = 599
-        versionName = "2.1.6"
+        versionCode = 600
+        versionName = "1.0"
 
         buildConfigField("boolean", "OPENRUNG_TEST", openRungTest.toString())
         buildConfigField("boolean", "TV_MODE", "false")
