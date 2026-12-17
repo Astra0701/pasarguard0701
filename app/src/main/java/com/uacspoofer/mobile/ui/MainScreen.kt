@@ -210,9 +210,6 @@ fun MainScreen(
             sniMakerController.close()
         }
     }
-    LaunchedEffect(updateManager) {
-        performUpdateCheck()
-    }
     val openDrawer: () -> Unit = { drawerScope.launch { drawerState.open() } }
     val closeDrawer: () -> Unit = { drawerScope.launch { drawerState.close() } }
     val checkForUpdates: () -> Unit = {
