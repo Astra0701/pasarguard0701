@@ -510,9 +510,6 @@ fun MainScreen(
                 )
                 DrawerDestination.SUPPORT -> SupportScreen(
                     onMenuClick = openDrawer,
-                    updateState = updateState,
-                    onCheckForUpdate = checkForUpdates,
-                    onUpdate = beginUpdate,
                 )
                 else -> HomeScreenContent(
                         state = state,
