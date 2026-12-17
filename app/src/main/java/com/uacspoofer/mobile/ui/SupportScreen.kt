@@ -128,6 +128,15 @@ internal fun SupportScreen(
                         onClick = { openExternalLink(context, "https://github.com/Astra0701/pasarguard0701") },
                     )
                 }
+                item {
+                    SupportLinkCard(
+                        title = homeText("Developer", "سازنده"),
+                        address = "astra0701",
+                        icon = Icons.Outlined.NewReleases,
+                        accent = SupportPurple,
+                        onClick = { openExternalLink(context, "https://github.com/Astra0701") },
+                    )
+                }
                 item { Spacer(Modifier.height(8.dp).navigationBarsPadding()) }
         }
     }
