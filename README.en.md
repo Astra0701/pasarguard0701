@@ -1,8 +1,10 @@
 <div align="center">
 
-<img width="1672" height="941" alt="UAC SNI Spoofer" src="https://github.com/user-attachments/assets/f99d9c99-a01b-43f7-b3f1-f4077d45cf27" />
+<img width="1672" height="941" alt="Xyron" src="https://github.com/user-attachments/assets/f99d9c99-a01b-43f7-b3f1-f4077d45cf27" />
 
-# UAC SNI Spoofer — Android
+# Xyron — Android
+
+**Modified fork maintained by [astra0701](https://github.com/Astra0701) · Original project: UAC SNI Spoofer**
 
 **Three tunnel engines in one bilingual Android app: Xray with one-tap auto config, Tor with WebTunnel bridges, and UAC PoW (Psiphon over WARP).**
 
