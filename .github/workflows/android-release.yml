@@ -126,7 +126,7 @@ jobs:
           prerelease: false
           fail_on_unmatched_files: true
           files: |
-            release-assets/*.apk
+            release-assets/app/build/outputs/apk/release/*.apk
             release-assets/README.md
             release-assets/README.en.md
           body: |
