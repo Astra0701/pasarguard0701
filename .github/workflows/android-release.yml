@@ -76,7 +76,7 @@ jobs:
           fi
 
       - name: Build optimized APKs
-        run: ./gradlew --no-daemon --no-parallel --max-workers=1 assembleRelease -x signReleaseWithRotation
+        run: bash ./gradlew --no-daemon --no-parallel --max-workers=1 assembleRelease -x signReleaseWithRotation
 
       - name: Verify APK packages
         run: |
